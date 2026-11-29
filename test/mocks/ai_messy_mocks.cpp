@@ -1,4 +1,5 @@
 #include <cstdint>
+#include <cstdio>
 #include <cstring>
 #include <ctime>
 #include <sys/time.h>
@@ -22,6 +23,18 @@ int mock_semphr_locked = 0;
 struct ble_hs_cfg_struct ble_hs_cfg = {};
 
 extern "C" {
+
+char last_serial_msg[512] = {0};
+int serial_call_count = 0;
+
+void serial_print(const char *str) {
+  serial_call_count++;
+  if (str != nullptr) {
+    std::snprintf(last_serial_msg, sizeof(last_serial_msg), "%s", str);
+  } else {
+    last_serial_msg[0] = '\0';
+  }
+}
 
 // --- Queue stubs ---
 typedef struct {
