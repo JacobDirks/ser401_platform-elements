@@ -17,8 +17,6 @@
  */
 #include "BLEHandler.h" // attempted to move all the includes into the .h
 
-#include "IncidentManager.h"
-#include "ImageChunker.h"
 #include "sdkconfig.h"
 
 // --- Nanopb Includes ---
@@ -93,20 +91,6 @@ typedef struct {
   uint8_t data[512];
 } BleIncomingPacket;
 QueueHandle_t bleCmdQueue = NULL;
-
-// Persistent streaming state struct (keeps stack footprint minimal and unblocked)
-typedef struct {
-  uint32_t eventId;
-  char folderPath[MAX_PATH_LEN];
-  uint32_t currentImageIndex;
-  uint32_t currentChunk;
-  uint32_t totalChunks;
-  FILE *file;
-  uint32_t lastChunkSendMs;
-  uint8_t active;
-} ActiveStreamContext;
-
-static ActiveStreamContext activeStream = {0};
 
 // --- Custom UUIDs for Data/File Transfers (Little-Endian format) ---
 // should be same as above set
