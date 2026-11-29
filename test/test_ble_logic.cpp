@@ -205,9 +205,9 @@ void test_ble_proto_image_transfer_request(void) {
 
   TEST_ASSERT_EQUAL_UINT8(TRUE, push_app_cmd(&cmd));
   //handle_pending_bluetooth_tasks();
-
+  TEST_ASSERT_NOT_NULL(bleImageReqQueue);
   TEST_ASSERT_EQUAL_UINT32(1, (uint32_t)((MockQueue *)bleCmdQueue)->count);
-
+  TEST_ASSERT_EQUAL_UINT32(1, (uint32_t)((MockQueue *) bleImageReqQueue)->count);
   handle_pending_bluetooth_tasks();
   PendingImageRequest req;
   memset(&req, 0, sizeof(req));
