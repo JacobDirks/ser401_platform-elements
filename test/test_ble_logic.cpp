@@ -208,6 +208,8 @@ void test_ble_proto_image_transfer_request(void) {
   TEST_ASSERT_NOT_NULL(bleImageReqQueue);
   TEST_ASSERT_EQUAL_UINT32(1, (uint32_t)((MockQueue *)bleCmdQueue)->count);
   handle_pending_bluetooth_tasks();
+  TEST_ASSERT_EQUAL_UINT32(0, (uint32_t)((MockQueue *)bleCmdQueue)->count);
+  TEST_ASSERT_EQUAL_STRING(folder, find_target_path(101));
   TEST_ASSERT_EQUAL_UINT32(1, (uint32_t)((MockQueue *) bleImageReqQueue)->count);
   PendingImageRequest req;
   memset(&req, 0, sizeof(req));
@@ -217,7 +219,6 @@ void test_ble_proto_image_transfer_request(void) {
   TEST_ASSERT_EQUAL_UINT32(2, req.startChunk);
   TEST_ASSERT_EQUAL_STRING(folder, req.targetFolder);
   TEST_ASSERT_EQUAL_UINT8(TRUE, req.active);
-  TEST_ASSERT_EQUAL_UINT32(0, (uint32_t)((MockQueue *)bleCmdQueue)->count);
 
   cleanup_incidents_and_dir(root);
   ble_teardown();
