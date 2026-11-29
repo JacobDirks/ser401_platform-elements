@@ -1,4 +1,5 @@
 #include <unity.h>
+#include "mocks/ai_messy_mocks.cpp"
 
 void test_image_chunk_protobuf_roundtrip();
 void test_normal_image_1000_bytes();
