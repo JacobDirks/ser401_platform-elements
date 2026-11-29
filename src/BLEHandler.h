@@ -9,6 +9,9 @@
 #include "freertos/semphr.h"
 #include "freertos/queue.h"
 
+#include <cstring>
+
+
 // --- Constants ---
 #define MAX_SAVED_DEVICES 3
 #define MAC_STR_LEN 18
