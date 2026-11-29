@@ -1,8 +1,13 @@
+import os
+
 Import("env")
 
-mock_src = env.File("test/mocks/ai_messy_mocks.cpp")
+mock_src = os.path.join("test", "mocks", "ai_messy_mocks.cpp")
 mock_obj = env.Object(
-    target="$BUILD_DIR/mocks/ai_messy_mocks.o",
+    target=os.path.join("$BUILD_DIR", "mocks", "ai_messy_mocks.o"),
     source=mock_src,
 )
-env.Prepend(PIOBUILDFILES=[mock_obj])
+
+# Ensure the object is built and passed to the linker for both build and test targets
+env.Depends("$BUILD_DIR/${PROGNAME}$PROGSUFFIX", mock_obj)
+env.Append(LINKFLAGS=[env.GetBuildPath(mock_obj)])
