@@ -25,7 +25,7 @@ jobs:
 
         # run the test file
       - name: Run Native Unit Tests
-        run: pio test -e native
+        run: pio test -e native -vvv
 
     # when we are ready to try and create deployment files to auto upload things this can be used
     #  - name: Build Target Firmware
