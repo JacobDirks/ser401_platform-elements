@@ -2,6 +2,8 @@
 #include <string.h>
 #include <stdlib.h>
 #include <unistd.h>
+#include <cstdio>
+#include <cstring>
 #include "mocks/serial.h"
 
 #include "BLEHandler.h"
