@@ -1,5 +1,6 @@
 #include <stdint.h>
 #include <stdio.h>
+#include <cstring>
 #include <string.h>
 #include <time.h>
 #include <sys/time.h>
@@ -158,7 +159,7 @@ int ble_hs_mbuf_to_flat(const struct os_mbuf *om, void *dst, uint16_t max_len, u
 
 int ble_gap_conn_find(uint16_t conn_handle, struct ble_gap_conn_desc *out_desc) {
   (void)conn_handle;
-  if (out_desc) std::memset(out_desc, 0, sizeof(*out_desc));
+  if (out_desc) memset(out_desc, 0, sizeof(*out_desc));
   return 0;
 }
 
