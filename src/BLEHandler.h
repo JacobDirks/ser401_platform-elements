@@ -10,6 +10,7 @@
 #include "freertos/queue.h"
 
 #include <cstring>
+#include <cstudio>
 
 
 // --- Constants ---

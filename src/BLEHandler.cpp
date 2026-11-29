@@ -28,7 +28,6 @@
 
 #include "esp_bt.h"
 #include "esp_timer.h"
-#include <cstdio>
 #include <string>
 #include <esp_log.h>
 #include <dirent.h>
