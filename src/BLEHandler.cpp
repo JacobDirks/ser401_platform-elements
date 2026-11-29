@@ -112,6 +112,8 @@ uint8_t deviceConnected = FALSE;
 uint8_t deviceReady = FALSE;
 uint8_t notificationsEnabled = FALSE;
 uint16_t current_conn_handle = 0;
+ActiveStreamContext activeStream = {0};
+
 // /*
 #if defined(__cplusplus)
 extern "C" {

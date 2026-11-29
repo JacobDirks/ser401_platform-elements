@@ -58,7 +58,7 @@ typedef struct {
   uint8_t active;
 } ActiveStreamContext;
 
-ActiveStreamContext activeStream = {0};
+extern ActiveStreamContext activeStream;
 // --- Function Prototypes ---
 
 /**
