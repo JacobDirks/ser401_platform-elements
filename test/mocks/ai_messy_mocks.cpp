@@ -87,7 +87,7 @@ int64_t esp_timer_get_time(void) {
 // --- NVS stubs ---
 esp_err_t nvs_flash_init(void) { return 0; }
 esp_err_t nvs_flash_erase(void) { return 0; }
-esp_err_t nvs_open(const char *name, int open_mode, nvs_handle_t *out_handle) {
+esp_err_t nvs_open(const char *name, nvs_open_mode_t open_mode, nvs_handle_t *out_handle) {
   (void)name;
   (void)open_mode;
   if (out_handle) *out_handle = 1;
