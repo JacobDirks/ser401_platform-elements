@@ -130,14 +130,18 @@ uint8_t deviceConnected = FALSE;
 uint8_t deviceReady = FALSE;
 uint8_t notificationsEnabled = FALSE;
 uint16_t current_conn_handle = 0;
-//#if defined(__cplusplus)
-//extern "C" {
-//#endif
+// /*
+#if defined(__cplusplus)
+extern "C" {
+#endif
+// */
 SemaphoreHandle_t incidentMutex = NULL;
 QueueHandle_t bleImageReqQueue = NULL;
-//#if defined(__cplusplus)
-//}
-//#endif
+// /*
+#if defined(__cplusplus)
+}
+#endif
+// */
 
 char recentDevices[MAX_SAVED_DEVICES][MAC_STR_LEN];
 int savedDeviceCount = 0;

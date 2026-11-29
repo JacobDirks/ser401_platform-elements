@@ -204,7 +204,7 @@ void test_ble_proto_image_transfer_request(void) {
   cmd.payload.image_transfer_request.start_from_chunk = 2;
 
   TEST_ASSERT_EQUAL_UINT8(TRUE, push_app_cmd(&cmd));
-  handle_pending_bluetooth_tasks();
+  //handle_pending_bluetooth_tasks();
 
   TEST_ASSERT_EQUAL_UINT32(0, (uint32_t)((MockQueue *)bleCmdQueue)->count);
 
@@ -216,6 +216,9 @@ void test_ble_proto_image_transfer_request(void) {
   TEST_ASSERT_EQUAL_UINT32(0, req.startImage);
   TEST_ASSERT_EQUAL_UINT32(2, req.startChunk);
   TEST_ASSERT_EQUAL_STRING(folder, req.targetFolder);
+  handle_pending_bluetooth_tasks();
+
+  TEST_ASSERT_EQUAL_UINT32(0, (uint32_t)((MockQueue *)bleCmdQueue)->count);
 
   cleanup_incidents_and_dir(root);
   ble_teardown();
