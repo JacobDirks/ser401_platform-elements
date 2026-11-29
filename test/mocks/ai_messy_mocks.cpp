@@ -30,7 +30,7 @@ int serial_call_count = 0;
 void serial_print(const char *str) {
   serial_call_count++;
   if (str != nullptr) {
-    std::snprintf(last_serial_msg, sizeof(last_serial_msg), "%s", str);
+    snprintf(last_serial_msg, sizeof(last_serial_msg), "%s", str);
   } else {
     last_serial_msg[0] = '\0';
   }
@@ -61,7 +61,7 @@ BaseType_t xQueueSend(QueueHandle_t xQueue, const void *pvItemToQueue, TickType_
   (void)xTicksToWait;
   MockQueue *q = (MockQueue *)xQueue;
   if (!q || !pvItemToQueue || q->count >= q->length) return pdFALSE;
-  std::memcpy(q->buf + (q->tail * q->item_size), pvItemToQueue, q->item_size);
+  memcpy(q->buf + (q->tail * q->item_size), pvItemToQueue, q->item_size);
   q->tail = (q->tail + 1) % q->length;
   q->count++;
   return pdTRUE;
@@ -71,7 +71,7 @@ BaseType_t xQueueReceive(QueueHandle_t xQueue, void *pvBuffer, TickType_t xTicks
   (void)xTicksToWait;
   MockQueue *q = (MockQueue *)xQueue;
   if (!q || !pvBuffer || q->count == 0) return pdFALSE;
-  std::memcpy(pvBuffer, q->buf + (q->head * q->item_size), q->item_size);
+  memcpy(pvBuffer, q->buf + (q->head * q->item_size), q->item_size);
   q->head = (q->head + 1) % q->length;
   q->count--;
   return pdTRUE;
@@ -130,7 +130,7 @@ static char mock_device_name[32] = "Bike_CAM";
 int os_mbuf_append(struct os_mbuf *om, const void *data, uint16_t len) {
   if (!om || !data) return -1;
   if ((size_t)om->om_len + len > sizeof(om->om_data)) return -1;
-  std::memcpy(om->om_data + om->om_len, data, len);
+  memcpy(om->om_data + om->om_len, data, len);
   om->om_len += len;
   return 0;
 }
@@ -144,14 +144,14 @@ struct os_mbuf *ble_hs_mbuf_from_flat(const void *data, uint16_t len) {
   struct os_mbuf *om = new os_mbuf();
   om->om_len = len;
   om->om_next = nullptr;
-  std::memcpy(om->om_data, data, len);
+  memcpy(om->om_data, data, len);
   return om;
 }
 
 int ble_hs_mbuf_to_flat(const struct os_mbuf *om, void *dst, uint16_t max_len, uint16_t *out_len) {
   if (!om || !dst) return -1;
   uint16_t copy_len = (om->om_len < max_len) ? om->om_len : max_len;
-  std::memcpy(dst, om->om_data, copy_len);
+  memcpy(dst, om->om_data, copy_len);
   if (out_len) *out_len = copy_len;
   return 0;
 }
@@ -219,7 +219,7 @@ void ble_svc_gap_init(void) {}
 
 int ble_svc_gap_device_name_set(const char *name) {
   if (!name) return -1;
-  std::snprintf(mock_device_name, sizeof(mock_device_name), "%s", name);
+  snprintf(mock_device_name, sizeof(mock_device_name), "%s", name);
   return 0;
 }
 
