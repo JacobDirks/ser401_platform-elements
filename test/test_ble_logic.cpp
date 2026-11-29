@@ -36,6 +36,7 @@ extern QueueHandle_t bleCmdQueue;
 extern uint8_t notificationsEnabled;
 extern char recentDevices[MAX_SAVED_DEVICES][MAC_STR_LEN];
 extern int savedDeviceCount;
+extern int mock_semphr_locked;
 
 static int g_fake_mutex = 0;
 
@@ -57,6 +58,7 @@ static void set_ble_state(uint8_t connected, uint8_t ready, uint8_t notify_on) {
 static void ble_setup(void) {
   g_fake_mutex = 0;
   last_serial_msg[0] = '\0';
+  mock_semphr_locked = 0;
 
   savedDeviceCount = 0;
   memset(recentDevices, 0, sizeof(recentDevices));
