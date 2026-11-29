@@ -212,11 +212,11 @@ void test_ble_proto_image_transfer_request(void) {
   PendingImageRequest req;
   memset(&req, 0, sizeof(req));
   TEST_ASSERT_EQUAL_INT(pdTRUE, xQueueReceive(bleImageReqQueue, &req, 0));
-  TEST_ASSERT_EQUAL_UINT8(TRUE, req.active);
   TEST_ASSERT_EQUAL_UINT32(101, req.eventId);
   TEST_ASSERT_EQUAL_UINT32(0, req.startImage);
   TEST_ASSERT_EQUAL_UINT32(2, req.startChunk);
   TEST_ASSERT_EQUAL_STRING(folder, req.targetFolder);
+  TEST_ASSERT_EQUAL_UINT8(TRUE, req.active);
   TEST_ASSERT_EQUAL_UINT32(0, (uint32_t)((MockQueue *)bleCmdQueue)->count);
 
   cleanup_incidents_and_dir(root);
